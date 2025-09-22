@@ -1,7 +1,12 @@
-import type { NextConfig } from "next";
+// At the very top of the file, add this line
+require('dotenv').config({ path: './.env.local' });
 
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Your other config options can remain here
+  turbopack: {
+    root: process.cwd(),
+  },
 };
 
-export default nextConfig;
+module.exports = nextConfig;
